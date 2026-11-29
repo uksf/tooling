@@ -106,6 +106,7 @@ pub fn apply_op(
             )
             .map_err(|e| format!("{label}: {e}"))
         }
+        "sqfc-replace-string" => crate::sqfc_ops::replace_string(data, op, label),
         "replace-file" => {
             let source = op_string(op, "source")?;
             fs::read(
@@ -164,7 +165,7 @@ pub fn apply_op(
         "strip-animations" => crate::odol::strip::strip_animations(data, op, label),
         name if MODEL_OPS.contains(&name) => Err(format!("{label}: op not implemented: '{name}'")),
         _ => Err(format!(
-            "{label}: unknown op '{name}' (known: replace-file, text-replace, {})",
+            "{label}: unknown op '{name}' (known: replace-file, text-replace, sqfc-replace-string, {})",
             MODEL_OPS.join(", ")
         )),
     }

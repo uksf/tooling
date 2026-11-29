@@ -1,12 +1,12 @@
 mod anim;
-mod compress;
+pub(crate) mod compress;
 mod decode;
 pub(crate) mod edit_arrays;
 mod info;
 mod io;
 mod lod;
 pub(crate) mod lod_edit;
-mod lzo;
+pub(crate) mod lzo;
 mod material;
 mod mesh;
 pub(crate) mod mesh_arrays;

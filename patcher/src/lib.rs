@@ -36,6 +36,7 @@ pub mod selection_ops;
 pub mod shadow_ops;
 pub mod skeleton;
 mod source_mesh;
+pub mod sqfc_ops;
 pub mod uv_ops;
 mod uv_plan;
 pub mod uv_split;
