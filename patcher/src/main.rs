@@ -10,7 +10,7 @@ use uksf_patcher::{
     state::Store,
 };
 
-const USAGE: &str = "uksf-patcher apply  --addons <dir> --patches <dir> --state <dir> [--dry-run]\nuksf-patcher verify --addons <dir> --patches <dir> --state <dir>\nuksf-patcher inspect <pbo> [filter]\nuksf-patcher hash <pbo> [path-in-pbo]\nuksf-patcher p3d <pbo> <path-in-pbo> [lod]";
+const USAGE: &str = "uksf-patcher apply  --addons <dir> --patches <dir> --state <dir> [--dry-run]\nuksf-patcher verify --addons <dir> --patches <dir> --state <dir>\nuksf-patcher inspect <pbo> [filter]\nuksf-patcher hash <pbo> [path-in-pbo]\nuksf-patcher p3d <pbo> <path-in-pbo> [lod]\nuksf-patcher repack --recipe <json> --source <dir> --out <dir>";
 
 fn run(args: &[String]) -> Result<u8, String> {
     match args {
@@ -57,6 +57,16 @@ fn run(args: &[String]) -> Result<u8, String> {
             Ok(0)
         }
         [command, mode, path] if command == "p3d" && mode == "roundtrip" => roundtrip(path),
+        [command, a, recipe, b, source, c, out]
+            if command == "repack" && a == "--recipe" && b == "--source" && c == "--out" =>
+        {
+            let text = fs::read_to_string(recipe).map_err(|e| format!("{recipe}: {e}"))?;
+            let recipe: uksf_patcher::repack::Recipe =
+                serde_json::from_str(&text).map_err(|e| format!("{recipe}: {e}"))?;
+            let log = uksf_patcher::repack::run(&recipe, Path::new(source), Path::new(out))?;
+            print!("{log}");
+            Ok(0)
+        }
         [command, path, asset] if command == "p3d" => {
             uksf_patcher::p3d_info::run(path, asset, None)
         }
