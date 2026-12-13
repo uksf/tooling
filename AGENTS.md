@@ -6,7 +6,7 @@ For background on PBO obfuscation, ODOL model editing, manifests, and signing ru
 
 ## Checks
 
-CI runs these on Windows and Linux. Run all three before you push:
+CI runs clippy and the tests on Windows and Linux, and the format check on Linux only. Run all three before you push:
 
 ```sh
 cargo fmt --all --check
@@ -25,7 +25,7 @@ A `v*` tag builds the release binaries.
 - `pristineSha256` must be the hash of the unpatched Workshop PBO (`uksf-patcher hash <pbo>`). A client's installed mod folder holds patched PBOs, so its hash does not match. Use a fresh Workshop download.
 - `--state` must be outside the mod folder. For a scratch test, use `<scratch>/mod/addons` for the PBO and `<scratch>/state` for the state.
 - The op dispatcher is `patcher/src/engine_ops.rs`. When you add or rename an op, check every manifest in `uksf/modpack` `origin/main` with `verify`. An unknown op fails the whole manifest with `unknown op '<name>'`. Read manifests from `origin/main` or a fresh worktree, not from a local checkout that can be behind.
-- `patcher/tests/oracle` compares this tool with the frozen C# patcher (`uksf/uksf-patcher`). Byte-identical output is the bar for a ported op.
+- `patcher/tests/oracle` compares this tool with the frozen C# patcher (`uksf/uksf-patcher`). A ported op passes when both tools give identical PBO bytes, semantically identical state JSON and backup files, a passing `verify`, and a second `apply` that leaves the PBO bytes and modification time unchanged.
 
 ## Signing rules
 
